@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aqsa Haider Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+
+    /* === RESET === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f0e8;
+      color: #333;
+    }
+
+    /* === NAVBAR === */
+    nav {
+      background-color: #b5956a;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Source Code Pro', monospace;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 400;
+      transition: opacity 0.2s;
+    }
+
+    nav ul li a:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    /* === HEADER / HERO === */
+    #home {
+      background: linear-gradient(135deg, #c4a882 0%, #8b6f4e 100%);
+      color: white;
+      text-align: center;
+      padding: 90px 20px 80px;
+    }
+
+    #home .typing-label {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 14px;
+      background: rgba(255,255,255,0.15);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    #home h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    #home h1 span {
+      color: #f5e6c8;
+    }
+
+    #home p {
+      font-size: 17px;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btns a {
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .hero-btns a:hover {
+      transform: translateY(-2px);
+      opacity: 0.88;
+    }
+
+    .btn-white {
+      background: white;
+      color: #8b6f4e;
+    }
+
+    .btn-border {
+      border: 2px solid white;
+      color: white;
+    }
+
+    /* === SECTION SHARED STYLES === */
+    section {
+      padding: 65px 30px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #3a2e22;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p.sub {
+      font-size: 14px;
+      color: #999;
+    }
+
+    .underline-bar {
+      width: 50px;
+      height: 4px;
+      background: #b5956a;
+      border-radius: 99px;
+      margin: 10px auto 0;
+    }
+
+    /* === ABOUT === */
+    #about {
+      background: #fffdf8;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .about-photo {
+      width: 200px;
+      height: 220px;
+      border: 3px solid #b5956a;
+      border-radius: 12px;
+      background: #f0e6d3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .about-photo .initials {
+      font-size: 52px;
+      font-weight: 700;
+      color: #8b6f4e;
+    }
+
+    .about-photo .photo-note {
+      font-size: 11px;
+      color: #bbb;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .about-text {
+      max-width: 500px;
+    }
+
+    .about-text h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #3a2e22;
+      margin-bottom: 12px;
+    }
+
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .tag-brown  { background: #f0e6d3; color: #7a5533; border: 1px solid #d4b896; }
+    .tag-warm   { background: #f5ede0; color: #8b5e3c; border: 1px solid #c9a47a; }
+    .tag-sand   { background: #ede8df; color: #6b5040; border: 1px solid #c0a882; }
+
+    /* === SKILLS === */
+    #skills {
+      background: #f5f0e8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .skill-card {
+      background: #fffdf8;
+      border-radius: 10px;
+      padding: 22px 20px;
+      border: 1px solid #e0d5c5;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .skill-card .icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .skill-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #3a2e22;
+      margin-bottom: 6px;
+    }
+
+    .skill-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .bar-bg {
+      background: #e8dfd0;
+      border-radius: 99px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: #b5956a;
+    }
+
+    .bar-label {
+      font-size: 11px;
+      color: #aaa;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* === PROJECTS === */
+    #projects {
+      background: #fffdf8;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #e0d5c5;
+      box-shadow: 3px 5px 18px rgba(0,0,0,0.07);
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 5px 12px 30px rgba(0,0,0,0.12);
+    }
+
+    /* Illustrated project image banners */
+    .project-img {
+      width: 100%;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .project-img svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .project-body {
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #3a2e22;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #666;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .project-tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tech-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: #f0e6d3;
+      color: #7a5533;
+      border: 1px solid #d4b896;
+      font-family: 'Source Code Pro', monospace;
+    }
+
+    .tech-badge.dark {
+      background: #3a2e22;
+      color: #f0d9b5;
+      border-color: #3a2e22;
+    }
+
+    .tech-badge.accent {
+      background: #b5956a;
+      color: white;
+      border-color: #b5956a;
+    }
+
+    /* === RESUME === */
+    #resume {
+      background: #f5f0e8;
+      text-align: center;
+    }
+
+    .resume-box {
+      display: inline-block;
+      border: 2px dashed #b5956a;
+      border-radius: 12px;
+      padding: 40px 60px;
+      margin-top: 10px;
+      background: #fffdf8;
+    }
+
+    .resume-box p {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #b5956a;
+      color: white;
+      padding: 13px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .download-btn:hover {
+      background: #8b6f4e;
+      transform: translateY(-2px);
+    }
+
+    /* === CONTACT === */
+    #contact {
+      background: #f5f0e8;
+      text-align: center;
+    }
+
+    .contact-card {
+      display: inline-block;
+      background: #fffdf8;
+      border: 1px solid #e0d5c5;
+      border-radius: 12px;
+      padding: 35px 50px;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .contact-card p {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #f5f0e8;
+      border: 1px solid #d4c4aa;
+      border-radius: 8px;
+      padding: 14px 24px;
+    }
+
+    .contact-row a {
+      font-size: 16px;
+      font-weight: 600;
+      color: #8b6f4e;
+      text-decoration: none;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: #3a2e22;
+      color: #a89880;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: #c9a47a;
+      font-weight: 600;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      #home h1      { font-size: 32px; }
+      nav ul        { gap: 14px; }
+      .resume-box   { padding: 28px 20px; }
+      .contact-card { padding: 28px 18px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">&lt;@Q$@&gt;</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="resume2.html">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- HEADER -->
+<section id="home">
+  <div class="typing-label">Hello World! I'm —</div>
+  <h1>AQSA <span>Haider</span></h1>
+  <p>
+    An aspiring frontend developer and Python learner who loves building things for the web. Still learning, but excited about every step of the journey!
+  </p>
+  <div class="hero-btns">
+    <a href="#about" class="btn-white">About Me</a>
+    <a href="#contact" class="btn-border">Contact Me</a>
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-heading">
+    <h2>About Me</h2>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-photo">
+      <div class="initials"></div>
+      <p class="photo-note">
+        <img src="img.jpg" height="216px" width="190px" alt="Aqsa Haider"/>
+      </p>
+    </div>
+
+    <div class="about-text">
+      <h3>Hi, I'm Aqsa!</h3>
+      <p>
+        I'm a passionate and self-driven programmer with a deep interest in technology and web development. Although I am still early in my career, I have put in tremendous effort to build a strong foundation through consistent practice and learning.
+      </p>
+      <p>
+        I have solid knowledge of <strong>Python</strong> and <strong>frontend development</strong>, and I have attended hands-on workshops in <strong>frontend development</strong> and <strong>JavaScript</strong>, which gave me practical insight into how modern websites are built.
+      </p>
+      <p>
+        I also pride myself on my <strong>communication skills</strong> — I believe clear communication is just as important as technical ability when working in a team.
+      </p>
+      <div class="tags">
+        <span class="tag tag-brown">Python</span>
+        <span class="tag tag-warm">JavaScript</span>
+        <span class="tag tag-brown">HTML &amp; CSS</span>
+        <span class="tag tag-sand">Communication</span>
+        <span class="tag tag-warm">Workshop Graduate</span>
+        <span class="tag tag-sand">Quick Learner</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-heading">
+    <h2>My Skills</h2>
+    <p class="sub">Technologies and soft skills I have learned and continue to develop</p>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="icon">🐍</div>
+      <h4>Python</h4>
+      <p>I have a solid grasp of Python fundamentals, including variables, loops, functions, and libraries. I continue to practise and expand my knowledge regularly.</p>
+      <div class="bar-bg"><div class="bar-fill" style="width: 65%"></div></div>
+      <p class="bar-label">65% — Learning</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">🌐</div>
+      <h4>HTML &amp; CSS</h4>
+      <p>I can build responsive, visually appealing web pages from scratch using HTML and CSS. I also completed a hands-on workshop to strengthen these skills.</p>
+      <div class="bar-bg"><div class="bar-fill" style="width: 70%"></div></div>
+      <p class="bar-label">70% — Getting Good</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">⚡</div>
+      <h4>JavaScript</h4>
+      <p>I attended a JavaScript workshop and have been learning how to add interactivity and dynamic behaviour to web pages. Still practising and growing!</p>
+      <div class="bar-bg"><div class="bar-fill" style="width: 50%"></div></div>
+      <p class="bar-label">50% — Beginner</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">💬</div>
+      <h4>Communication</h4>
+      <p>One of my strongest assets. I can explain ideas clearly, listen actively, and collaborate effectively in team environments.</p>
+      <div class="bar-bg"><div class="bar-fill" style="width: 90%; background: #a07850;"></div></div>
+      <p class="bar-label">90% — Strong Skill</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">📚</div>
+      <h4>Self-Learning</h4>
+      <p>I am highly motivated to learn independently through online resources, documentation, and workshops. I adapt quickly to new concepts and tools.</p>
+      <div class="bar-bg"><div class="bar-fill" style="width: 85%; background: #9c7a55;"></div></div>
+      <p class="bar-label">85% — Strong Skill</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">🤝</div>
+      <h4>Teamwork</h4>
+      <p>I genuinely enjoy collaborating with others, sharing ideas openly, and supporting teammates whenever needed to achieve a common goal.</p>
+      <div class="bar-bg"><div class="bar-fill" style="width: 80%; background: #b08060;"></div></div>
+      <p class="bar-label">80% — Good at This</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-heading">
+    <h2>My Projects</h2>
+    <p class="sub">Things I've built while learning — each one taught me something new!</p>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Project 1: Gaming Learning App -->
+    <div class="project-card">
+      <div class="project-img">
+        <svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <defs>
+            <linearGradient id="gGaming" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1a1a2e"/>
+              <stop offset="100%" style="stop-color:#16213e"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="185" fill="url(#gGaming)"/>
+          <!-- Stars -->
+          <circle cx="30" cy="20" r="1.5" fill="#fff" opacity="0.6"/>
+          <circle cx="80" cy="40" r="1" fill="#fff" opacity="0.4"/>
+          <circle cx="150" cy="15" r="1.5" fill="#fff" opacity="0.5"/>
+          <circle cx="320" cy="25" r="1" fill="#fff" opacity="0.6"/>
+          <circle cx="370" cy="50" r="1.5" fill="#fff" opacity="0.4"/>
+          <circle cx="260" cy="10" r="1" fill="#fff" opacity="0.5"/>
+          <!-- Game controller icon -->
+          <rect x="140" y="55" width="120" height="75" rx="38" fill="#0f3460" stroke="#e94560" stroke-width="2"/>
+          <!-- D-pad -->
+          <rect x="163" y="88" width="8" height="24" rx="2" fill="#e94560"/>
+          <rect x="157" y="94" width="22" height="12" rx="2" fill="#e94560"/>
+          <!-- Buttons -->
+          <circle cx="266" cy="92" r="6" fill="#4ade80"/>
+          <circle cx="280" cy="100" r="6" fill="#f59e0b"/>
+          <circle cx="252" cy="100" r="6" fill="#60a5fa"/>
+          <circle cx="266" cy="108" r="6" fill="#f87171"/>
+          <!-- Joystick dots -->
+          <circle cx="195" cy="80" r="9" fill="#1a3a5c" stroke="#60a5fa" stroke-width="1.5"/>
+          <circle cx="245" cy="80" r="9" fill="#1a3a5c" stroke="#60a5fa" stroke-width="1.5"/>
+          <!-- Score label -->
+          <text x="200" y="152" font-family="monospace" font-size="11" fill="#4ade80" text-anchor="middle" opacity="0.9">SCORE: 9850 ⭐ LEVEL UP!</text>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">🎮 Gaming-Based Learning App</div>
+        <div class="project-desc">
+          An interactive educational application that makes learning fun through game mechanics. Users can engage with learning content in a gamified environment, complete challenges, earn points, and track their progress — turning study sessions into an enjoyable experience.
+        </div>
+        <div class="project-tech-row">
+          <span class="tech-badge accent">HTML</span>
+          <span class="tech-badge accent">CSS</span>
+          <span class="tech-badge accent">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Bookstore Website -->
+    <div class="project-card">
+      <div class="project-img">
+        <svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gBook" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#fdf6e3"/>
+              <stop offset="100%" style="stop-color:#f0e6d0"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="185" fill="url(#gBook)"/>
+          <!-- Shelf -->
+          <rect x="40" y="130" width="320" height="8" rx="3" fill="#8b6f4e"/>
+          <rect x="40" y="60" width="320" height="6" rx="3" fill="#c4a882" opacity="0.5"/>
+          <!-- Books row 1 (top shelf) -->
+          <rect x="55" y="67" width="22" height="58" rx="2" fill="#e74c3c"/>
+          <rect x="80" y="72" width="18" height="53" rx="2" fill="#3498db"/>
+          <rect x="101" y="67" width="25" height="58" rx="2" fill="#2ecc71"/>
+          <rect x="129" y="70" width="20" height="55" rx="2" fill="#9b59b6"/>
+          <rect x="152" y="67" width="16" height="58" rx="2" fill="#f39c12"/>
+          <rect x="171" y="72" width="22" height="53" rx="2" fill="#1abc9c"/>
+          <rect x="196" y="67" width="28" height="58" rx="2" fill="#e67e22"/>
+          <rect x="227" y="70" width="19" height="55" rx="2" fill="#c0392b"/>
+          <rect x="249" y="67" width="23" height="58" rx="2" fill="#2980b9"/>
+          <rect x="275" y="72" width="17" height="53" rx="2" fill="#27ae60"/>
+          <rect x="295" y="67" width="26" height="58" rx="2" fill="#8e44ad"/>
+          <rect x="324" y="70" width="20" height="55" rx="2" fill="#d35400"/>
+          <!-- Book spines lines -->
+          <line x1="66" y1="75" x2="66" y2="118" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <line x1="89" y1="80" x2="89" y2="118" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <!-- Store label -->
+          <rect x="120" y="20" width="160" height="32" rx="6" fill="#8b6f4e"/>
+          <text x="200" y="41" font-family="Georgia, serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">BOOKGRAM 📖</text>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="project-title">📚 Online Bookstore Website</div>
+        <div class="project-desc">
+          A fully designed and functional bookstore website featuring a clean, user-friendly interface. Visitors can browse a collection of books, view details, and navigate through different categories — all presented in an elegant and responsive layout.
+        </div>
+        <div class="project-tech-row">
+          <span class="tech-badge accent">HTML</span>
+          <span class="tech-badge accent">CSS</span>
+          <span class="tech-badge accent">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</section>
+
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-heading">
+    <h2>My Resume</h2>
+    <p class="sub">Download my resume as a PDF</p>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="resume-box">
+    <p>
+      Want to know more about my education and skills?<br/>
+      You can download my resume below.
+    </p>
+    <a href="resume2.html" download="Aqsa_Haider_Resume.pdf" class="download-btn">
+      ⬇ Download Resume (PDF)
+    </a>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-heading">
+    <h2>Contact Me</h2>
+    <p class="sub">Feel free to reach out — I'd love to connect!</p>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="contact-card">
+    <p>
+      I am always open to learning opportunities, collaborations,<br/>
+      or simply having a friendly conversation. Reach me here:
+    </p>
+    <div class="contact-row">
+      <a href="mailto:haqsa137@gmail.com">haqsa137@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; <span id="year"></span> <span>Aqsa Haider</span> — Made with care while learning to code!</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
